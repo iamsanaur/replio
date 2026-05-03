@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: replio
+      POSTGRES_PASSWORD: replio
+      POSTGRES_DB: replio
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      # Idempotent for email-only Firebase users (runs on first DB init only; existing volumes need manual ALTER or recreate)
+      - ./database/migrations/003_users_phone_nullable.sql:/docker-entrypoint-initdb.d/02-users-phone-nullable.sql:ro
+      - ./database/migrations/004_products_barcode_source.sql:/docker-entrypoint-initdb.d/03-products-barcode.sql:ro
+      - ./database/migrations/005_order_items_order_unit.sql:/docker-entrypoint-initdb.d/04-order-unit.sql:ro
+      - ./database/migrations/008_pricing_rules.sql:/docker-entrypoint-initdb.d/05-pricing-rules.sql:ro
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file:
+      # Loads GOOGLE_APPLICATION_CREDENTIALS, JWT_*, etc. (Compose does not auto-load backend/.env)
+      - ./backend/.env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      API_PREFIX: api/v1
+      UPLOADS_DIR: /tmp/uploads
+      DATABASE_URL: postgresql://replio:replio@postgres:5432/replio
+      DATABASE_SSL: "false"
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-min-32-chars-long!!}
+      JWT_EXPIRES_IN: 7d
+      SWAGGER_ENABLED: "true"
+    volumes:
+      # Host JSON → /app/<filename> so GOOGLE_APPLICATION_CREDENTIALS=firebase-adminsdk.json works (WORKDIR /app)
+      - ./backend/firebase-adminsdk.json:/app/firebase-adminsdk.json:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - redis
+
+  gateway:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

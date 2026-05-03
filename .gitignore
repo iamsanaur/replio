@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build
+backend/dist/
+backend/uploads/
+**/build/
+**/.dart_tool/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+**/secrets/
+**/*adminsdk*.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store

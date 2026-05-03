@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "170207415970",
+    "project_id": "replio-c1660",
+    "storage_bucket": "replio-c1660.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:170207415970:android:86121fd9b87e82e78591fb",
+        "android_client_info": {
+          "package_name": "com.e404.replio"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "170207415970-uc59gqckth3dite37pfqcnea1l2gi5bu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCE8uw6U6BxU7_b2blPr4CC_ODcfyxVhl8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "170207415970-uc59gqckth3dite37pfqcnea1l2gi5bu.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "170207415970-9hi979c5au0pqrbrkl2kcj9ntkv2cpkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.e404.replio"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:170207415970:android:ed791df7ae81c3338591fb",
+        "android_client_info": {
+          "package_name": "com.replio.supply.supply_visibility"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "170207415970-uc59gqckth3dite37pfqcnea1l2gi5bu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCE8uw6U6BxU7_b2blPr4CC_ODcfyxVhl8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "170207415970-uc59gqckth3dite37pfqcnea1l2gi5bu.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "170207415970-9hi979c5au0pqrbrkl2kcj9ntkv2cpkk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.e404.replio"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
